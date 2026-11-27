@@ -24,12 +24,11 @@ repository               : "efemertsevik/efemertsevik.github.io"
 author:
   # Biographic information
   avatar           : "profile.jpg"
-  name             : "Your Sidebar Name"
+  name             : "Efe Mert ŞEVİK"
   pronouns         : # example: "he/him"  
   bio              : "hallederiz"
   location         : "Ankara"
   employer         : "Ankara Yıldırım Beyazıt Üniversitesi"
-  uri              : # URL
   email            : "sevikmertefe@gmail.com" 
 
   # Academic websites
@@ -66,7 +65,7 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : "efemertsevik"
+  linkedin         : "efe-mert-sevik"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
