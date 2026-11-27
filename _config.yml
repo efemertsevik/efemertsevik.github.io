@@ -9,9 +9,9 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Your Name / Site Title"
+title                    : "Efe Mert ŞEVİK"
 title_separator          : "-"
-name                     : &name "Your Name"
+name                     : &name "Efe M. ŞEVİK"
 description              : &description "Your Name's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://academicpages.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
@@ -25,12 +25,12 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Your Sidebar Name"
-  pronouns         : # example: "she/her"  
-  bio              : "Short biography for the left-hand sidebar"
-  location         : "Earth"
-  employer         : "Red Brick University"
+  pronouns         : # example: "he/him"  
+  bio              : "hallederiz"
+  location         : "Ankara"
+  employer         : "Ankara Yıldırım Beyazıt Üniversitesi"
   uri              : # URL
-  email            : "none@example.org" 
+  email            : "sevikmertefe@gmail.com" 
 
   # Academic websites
   academia         : # URL
@@ -66,7 +66,7 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : # Username
+  linkedin         : "efemertsevik"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -77,7 +77,7 @@ author:
   twitter          : # Username for X / Twitter
   vine             : # Username
   weibo            : # Username
-  wikipedia        : # Username
+  wikipedia        : "efe1913"
   xing             : # Username
   youtube          : # Username
   zhihu            : # Username
