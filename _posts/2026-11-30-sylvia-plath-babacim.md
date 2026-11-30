@@ -8,7 +8,7 @@ tags:
   - her kadın bir faşisti sever
 ---
 
-giymemeliydin, giymemeliydin<br>
+### giymemeliydin, giymemeliydin<br>
 artık o siyah ayakkabıları<br>
 üstüme basılarak yaşanan<br>
 fakir ve beyaz 30 yılı<br>
