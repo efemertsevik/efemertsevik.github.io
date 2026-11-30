@@ -1,7 +1,7 @@
 ---
 title: 'Men of England'
 date: 2026-08-12
-permalink: /posts/2026/08/Percy-Bysshe-Shelley-men-of-england/
+permalink: /posts/2026/08/percy-bysshe-shelley-men-of-england/
 tags:
   - çeviri
   - Percy Bysshe Shelley
