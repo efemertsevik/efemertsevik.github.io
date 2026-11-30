@@ -7,8 +7,7 @@ tags:
   - Percy Bysshe Shelley
   - Men of England
 ---
-<br>
-İngiliz halkı, neden toprağı sürüyorsunuz,<br>
+### İngiliz halkı, neden toprağı sürüyorsunuz,<br>
 Sizi ezen efendileriniz için mi?<br>
 Neden emek ve özenle dokuyorsunuz,<br>
 Sizi soyan zenginlerin kıyafetlerini.<br>
