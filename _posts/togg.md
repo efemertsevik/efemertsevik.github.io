@@ -23,6 +23,8 @@ Peki; Togg, 4. Avrupa Oyunlarını kendi uluslararası görünürlüğünü art�
 
 Atletlerin atışlarından sonra ekrana gelecek birkaç saniye içinde Togg SDR’ler mutlaka kadraja girecektir. Saha kenarında duran ve Togg SDR’leri şarj eden bir Togg, atletlerin performans aralarında ekrana gelebilir.<br>
 
+---
+
 Togg’un kurucu ve stratejik ortaklarından Turkcell de 5G teknolojisini tanıtmak için önemli bir fırsata sahip olacak. İstanbul’un turist çeken noktalarında ve çeşitli illerimizde kurulan alanlarda, seans aralarında Atatürk Olimpiyat Stadyumunda bulunan Togg SDR’ler uzaktan kontrol edilerek interaktif bir deneyim yaşatılabilir. Bu hamleler, Oyunları ve sporların anası olan atletizmi geniş kitlelerin zihnine kazıyacaktır.<br>
 
 ---
