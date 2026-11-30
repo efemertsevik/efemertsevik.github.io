@@ -2,12 +2,13 @@
 title: 'Men of England'
 date: 2026-08-12
 permalink: /posts/2026/08/percy-bysshe-shelley-men-of-england/
+exercept: "**İngilterenin arıları**"
 tags:
   - çeviri
   - Percy Bysshe Shelley
   - Men of England
 ---
-### İngiliz halkı, neden toprağı sürüyorsunuz,<br>
+İngiliz halkı, neden toprağı sürüyorsunuz,<br>
 Sizi ezen efendileriniz için mi?<br>
 Neden emek ve özenle dokuyorsunuz,<br>
 Sizi soyan zenginlerin kıyafetlerini.<br>
