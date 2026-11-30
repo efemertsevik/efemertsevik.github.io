@@ -2,7 +2,7 @@
 title: 'Sylvia Plath | Babacım'
 date: 2026-09-17
 permalink: /posts/2199/01/plath-daddy/
-exercept: "**her kadın bir faşiste aşıktır**"
+excerpt: "**her kadın bir faşiste aşıktır**"
 tags:
   - çeviri
   - sylvia plath
