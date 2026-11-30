@@ -2,7 +2,7 @@
 title: 'Goethe - Mignon'
 date: 2025-08-12
 permalink: /posts/2025/08/goethe-mignon/
-exercept: "**kennst du das Land**"
+excerpt: "**kennst du das Land**"
 tags:
   - çeviri
   - mignon
