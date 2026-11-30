@@ -2,13 +2,14 @@
 title: 'Sylvia Plath | Babacım'
 date: 2026-09-17
 permalink: /posts/2199/01/plath-daddy/
+exercept: "**her kadın bir faşiste aşıktır**"
 tags:
   - çeviri
   - sylvia plath
   - her kadın bir faşisti sever
 ---
 
-### giymemeliydin, giymemeliydin<br>
+giymemeliydin, giymemeliydin<br>
 artık o siyah ayakkabıları<br>
 üstüme basılarak yaşanan<br>
 fakir ve beyaz 30 yılı<br>
