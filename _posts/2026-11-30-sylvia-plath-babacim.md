@@ -8,101 +8,101 @@ tags:
   - her kadın bir faşisti sever
 ---
 
-giymemeliydin, giymemeliydin
-artık o siyah ayakkabıları
-üstüme basılarak yaşanan
-fakir ve beyaz 30 yılı
-solumaya ve hapşurmaya cüret etmeden
+giymemeliydin, giymemeliydin<br>
+artık o siyah ayakkabıları<br>
+üstüme basılarak yaşanan<br>
+fakir ve beyaz 30 yılı<br>
+solumaya ve hapşurmaya cüret etmeden<br>
+<br>
+babacım, seni öldürmeliydim<br>
+zamanım olmadan sen geberdin<br>
+insafsız, bir çuval tanrı<br>
+gri ayaklarıyla o müthiş heykel<br>
+Frisco foku kadar cüsseli<br>
+<br>
+tuhaf Atlantikte bir tepe<br>
+mavinin üstüne yeşilin çöktüğü<br>
+Nauset'in güzel sularının içinde<br>
+seni iyileştirmek için dua ettim<br>
+Ach, du<br>
+<br>
+Almanın dilinde, Leh köyünde<br>
+silindirle düpedüz kazınmış<br>
+savaş, savaş ve savaşlardan<br>
+ama köyün adı tanıdıktı<br>
+benim Leh arkadaşım<br>
+<br>
+dedi ki orada on yirmi kişi<br>
+yani asla söylemem nereye<br>
+ayağını, kökünü nereye koyduğunu<br>
+seninle asla konuşamam<br>
+dilim, nutkum tutuldu<br>
+<br>
+dikenli telli tuzağa kuruldum<br>
+ich. ich. ich. ich<br>
+neredeyse konuşamıyorum<br>
+her Almanı sen zannediyorum<br>
+ve tiksindiğim dillerini<br>
+<br>
+bi motor, bi motor<br>
+yahudi gibi homurdanıyor<br>
+Dachau, Auschwitz, Belsen yolundaki yahudi<br>
+yahudi gibi konuşmaya başlıyorum<br>
+yahudi olabileceğimi düşünüyorum<br>
+<br>
+Tirol'ün karları, Viyananın açık binası<br>
+Çokça saf veya doğru değiller<br>
+çingen mirasım ve ilginç şansımla<br>
+tarot kartlarım ve tarot kartlarımla<br>
+belki biraz yahudilik vardır<br>
+<br>
+ben senden hep korkardım<br>
+Luftwaffe'n ve anlamsız sözlerinde<br>
+ve senin tertipli bıyığından<br>
+ve senin aryan gözlerinden, hani gökmavisi<br>
+Panzer-man, panzer-man, ah sen<br>
+<br>
+tanrı değil ama Swastika<br>
+o karanlıkta gölgen görünmüyordu<br>
+her kadın bir faşisti arzular<br>
+suratlarındaki postallar, zalim<br>
+zalim adamın zalim kalbi<br>
+<br>
+kara tahtada yaşıyorsun baba<br>
+bende kalan o fotoğraflarında<br>
+ayağında değil çenendeki yarıkla<br>
+bu senin şeytana gölge düşürmez<br>
+kalbimi yakan o kara adama<br>
+<br>
+asla gri kalamazsın<br>
+seni gördüğümde 10 yaşımdaydım<br>
+20 yaşımda ölmeyi denedim<br>
+sana geri, geri, sana geri dönmeyi<br>
+kemiklerim başarabilir sanmıştım<br>
+<br>
+beni kefenimden geri çektiler<br>
+sonra beni tekrar geri yapıştırdılar<br>
+sonra ne yapmalı anladım<br>
+senin küçücük heykelini yaptım<br>
+siyah giren bir adam, Meinkampf bakışıyla<br>
+<br>
+Çark ve dişliye duyduğum aşkla<br>
+dedim evet, evet ben<br>
+yani baba, işim bitti<br>
+o kara telefonun artık yok<br>
+ses solucan deliğinden geçemiyor<br>
+<br>
+eğer öldürsem, iki kişi ölürdü<br>
+sen olduğunu söyleyen vampiri<br>
+yıl boyunca kanımı emen<br>
+yedi yıl baba eğer bilmek istersen<br>
+baba, artık geri yatabilirsin<br>
+<br>
+kara kötü kalbine çakılmış bir kazık<br>
+köylüler asla seni sevmedi<br>
+senin üstünde hoplayıp zıplıyorlar<br>
+senin altlarında olduğunu bilerek<br>
+baba, baba, seni piç, seni bitirdim<br>
 
-babacım, seni öldürmeliydim
-zamanım olmadan sen geberdin
-insafsız, bir çuval tanrı
-gri ayaklarıyla o müthiş heykel
-Frisco foku kadar cüsseli
-
-tuhaf Atlantikte bir tepe
-mavinin üstüne yeşilin çöktüğü
-Nauset'in güzel sularının içinde
-seni iyileştirmek için dua ettim
-Ach, du
-
-Almanın dilinde, Leh köyünde
-silindirle düpedüz kazınmış
-savaş, savaş ve savaşlardan
-ama köyün adı tanıdıktı
-benim Leh arkadaşım
-
-dedi ki orada on yirmi kişi
-yani asla söylemem nereye
-ayağını, kökünü nereye koyduğunu
-seninle asla konuşamam
-dilim, nutkum tutuldu
-
-dikenli telli tuzağa kuruldum
-ich. ich. ich. ich
-neredeyse konuşamıyorum
-her Almanı sen zannediyorum
-ve tiksindiğim dillerini
-
-bi motor, bi motor
-yahudi gibi homurdanıyor
-Dachau, Auschwitz, Belsen yolundaki yahudi
-yahudi gibi konuşmaya başlıyorum
-yahudi olabileceğimi düşünüyorum
-
-Tirol'ün karları, Viyananın açık binası
-Çokça saf veya doğru değiller
-çingen mirasım ve ilginç şansımla
-tarot kartlarım ve tarot kartlarımla
-belki biraz yahudilik vardır
-
-ben senden hep korkardım
-Luftwaffe'n ve anlamsız sözlerinde
-ve senin tertipli bıyığından
-ve senin aryan gözlerinden, hani gökmavisi
-Panzer-man, panzer-man, ah sen
-
-tanrı değil ama Swastika
-o karanlıkta gölgen görünmüyordu
-her kadın bir faşisti arzular
-suratlarındaki postallar, zalim
-zalim adamın zalim kalbi
-
-kara tahtada yaşıyorsun baba
-bende kalan o fotoğraflarında
-ayağında değil çenendeki yarıkla
-bu senin şeytana gölge düşürmez
-kalbimi yakan o kara adama
-
-asla gri kalamazsın
-seni gördüğümde 10 yaşımdaydım
-20 yaşımda ölmeyi denedim
-sana geri, geri, sana geri dönmeyi
-kemiklerim başarabilir sanmıştım
-
-beni kefenimden geri çektiler
-sonra beni tekrar geri yapıştırdılar
-sonra ne yapmalı anladım
-senin küçücük heykelini yaptım
-siyah giren bir adam, Meinkampf bakışıyla
-
-Çark ve dişliye duyduğum aşkla
-dedim evet, evet ben
-yani baba, işim bitti
-o kara telefonun artık yok
-ses solucan deliğinden geçemiyor
-
-eğer öldürsem, iki kişi ölürdü
-sen olduğunu söyleyen vampiri
-yıl boyunca kanımı emen
-yedi yıl baba eğer bilmek istersen
-baba, artık geri yatabilirsin
-
-kara kötü kalbine çakılmış bir kazık
-köylüler asla seni sevmedi
-senin üstünde hoplayıp zıplıyorlar
-senin altlarında olduğunu bilerek
-baba, baba, seni piç, seni bitirdim
-
-Orijinal dil: İngilizce
+Orijinal dil: İngilizce<br>
 Kaynak: https://www.poetryfoundation.org/poems/48999/daddy-56d22aafa45b2
