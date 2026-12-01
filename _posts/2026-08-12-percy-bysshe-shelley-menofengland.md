@@ -18,7 +18,7 @@ Beşikten ta ki ölene kadar,<br>
 Onlar ki şükretmeyen asalaklar,<br>
 Terinizi silmez, emerler kanınızı.<br>
 <br>
-İngilterenin arıları neden döversiniz,<br>
+İngiltere'nin arıları neden döversiniz,<br>
 Çokça silahı, kırbacı ve zinciri<br>
 Bu iğnesiz asalaklar, zahmetinizi<br>
 Emeğinizi, yağmalasın diye mi<br>
