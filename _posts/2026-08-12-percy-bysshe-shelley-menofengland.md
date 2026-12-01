@@ -13,18 +13,18 @@ Sizi ezen efendileriniz için mi?<br>
 Neden emek ve özenle dokuyorsunuz,<br>
 Sizi soyan zenginlerin kıyafetlerini.<br>
 <br>
-Neden besliyor, koruyor ve giydiriyorsunuz,<br>
+Neden besler, korur ve giydirirsiniz,<br>
 Beşikten ta ki ölene kadar,<br>
 Onlar ki şükretmeyen asalaklar,<br>
 Terinizi silmez, emerler kanınızı.<br>
 <br>
-İngilterenin arıları neden dövüyorsunuz,<br>
+İngilterenin arıları neden döversiniz,<br>
 Çokça silahı, kırbacı ve zinciri<br>
 Bu iğnesiz asalaklar, zahmetinizi<br>
 Emeğinizi, yağmalasın diye mi<br>
 <br>
 Boş vaktin, rahatın, huzurun<br>
-Evin, aşın, sevdiğinin şefkati var mı<br>
+Evin, aşın, aşkın şefkati var mı<br>
 Yoksa acı ve korkuyla ezilirken<br>
 Ne satın alıyorsun bu kadar pahalı<br>
 <br>
@@ -40,12 +40,12 @@ Abayı dik- el giymesin<br>
 Kılıcı döv- kendi beline kuşan<br>
 <br>
 Bodruma, mahzene, sığınaklara sıkıştın<br>
-Başkası atmıyor döşediğin salonda,<br>
+Başkası yatıyor döşediğin salonda,<br>
 Döktüğün zinciri neden sallıyorsun,<br>
 Görüyorsun, senin kılıcın sana karşı savaşta<br>
 <br>
 Sabanın, küreğin, çapan ve tezgahınla<br>
 Kendi mezarını kazıyor, kendi mezar taşını dikiyor<br>
-Kendi kefeninizi dikiyorsunuz - ta ki<br>
+Kendi kefeninizi dikiyorsunuz - taa ki<br>
 Güzel İngiltere mezarınız olana dek<br>
 ---
