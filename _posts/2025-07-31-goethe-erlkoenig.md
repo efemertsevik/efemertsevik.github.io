@@ -52,4 +52,6 @@ kollarındaki oğlu acıdan inliyordu<Br>
 dizginlere asılıp çiftliğe vardı<Br>
 kollarındaki oğlu gözlerini yumdu<Br>
 
+![Moritz von Schwind- Der Erlkönig](/images/Moritz_von_Schwind_-_Der_Erlkönig_-_615_-_Österreichische_Galerie_Belvedere.jpg)
+
 ---
