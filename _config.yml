@@ -6,6 +6,9 @@
 # `jekyll serve -l -H localhost`. If you change this file, please restart the 
 # server process.
 
+url: "https://efemertsevik.github.io"
+baseurl: ""
+
 # Basic Site Settings
 locale                   : "tr-TR"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
