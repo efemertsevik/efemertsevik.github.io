@@ -2,15 +2,5 @@ main:
   - title: "Projeler"
     url: /portfolio/
 
-  - title: "Yazılar"
-    url: /year-archive/
-    children:
-      - title: "Yazılar · Blog"
-        url: /year-archive/
-      - title: "Yazılar · Öğrendiklerim"
-        url: /ogrendiklerim/
-      - title: "Yazılar · Çeviriler"
-        url: /ceviriler/
-
   - title: "Özgeçmiş"
     url: /cv/
