@@ -1,10 +1,5 @@
 ---
+layout: home
 permalink: /
-title: "."
-author_profile: true
-redirect_from: 
-  - /about/
-  - /about.html
+author_profile: false
 ---
-
-karamurat26
