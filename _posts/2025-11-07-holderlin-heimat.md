@@ -1,5 +1,5 @@
 ---
-title: 'Hölderlin - Heimat'
+title: 'Hölderlin - Heimat - Çeviri'
 date: 2025-11-07
 permalink: /posts/2025/04/holderlin-heimat/
 excerpt: "**uzaktan duyulur, çınlama sesi, saat başında**"
