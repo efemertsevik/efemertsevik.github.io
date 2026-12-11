@@ -16,7 +16,7 @@ Sadık bir kral varmış<Br>
 Ölüm döşeğindeki yarinden<Br>
 Altın bir kadeh almış<Br>
 
-Ondan daha deherlisi yoktu<Br>
+Ondan daha değerlisi yoktu<Br>
 Her ziyafette şarapla dolduğunda<Br>
 Gözleri dalarmış ne zaman<Br>
 yudumlasa şarabını<Br>
