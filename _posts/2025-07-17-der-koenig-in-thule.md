@@ -1,5 +1,5 @@
 ---
-title: 'Goethe- Der König in Thule'
+title: 'Goethe- Der König in Thule - Çeviri'
 date: 2025-11-07
 permalink: /posts/2025/04/goethe-der-koenig-in-thule/
 excerpt: "**es war ein könig in thule...**"
