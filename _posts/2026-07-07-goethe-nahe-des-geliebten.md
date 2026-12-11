@@ -1,5 +1,5 @@
 ---
-title: 'Goethe - Nähe des Geliebten'
+title: 'Goethe - Nähe des Geliebten - Çeviri'
 date: 2026-07-07
 permalink: /posts/2025/04/goethe-naehe-des-geliebten/
 excerpt: "**sevgiliye yakınlık**"
