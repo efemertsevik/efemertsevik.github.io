@@ -1,5 +1,5 @@
 ---
-title: 'Men of England'
+title: 'Men of England - Çeviri'
 date: 2026-08-12
 permalink: /posts/2026/08/percy-bysshe-shelley-men-of-england/
 excerpt: "**İngilterenin arıları**"
