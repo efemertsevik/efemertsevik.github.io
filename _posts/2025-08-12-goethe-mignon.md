@@ -1,5 +1,5 @@
 ---
-title: 'Goethe - Mignon'
+title: 'Goethe - Mignon - Çeviri'
 date: 2025-08-12
 permalink: /posts/2025/08/goethe-mignon/
 excerpt: "**kennst du das Land**"
