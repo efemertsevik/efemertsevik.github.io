@@ -1,7 +1,7 @@
 ---
-title: 'Hölderlin - Hälfte des Lebens'
+title: 'Hölderlin - Hälfte des Lebens - Çeviri'
 date: 2025-11-07
-permalink: /posts/2199/01/holderlin-halfte-des-lebens/
+permalink: /posts/2025/01/holderlin-halfte-des-lebens/
 excerpt: "**keder bende yok olursa…**"
 tags:
   - çeviri
