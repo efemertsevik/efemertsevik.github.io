@@ -1,5 +1,5 @@
 ---
-title: 'Goethe - Erlkönig'
+title: 'Goethe - Erlkönig - Çeviri'
 date: 2025-11-07
 permalink: /posts/2025/04/goethe-erlkoenig/
 excerpt: "**in seinen armen das kind war tot**"
