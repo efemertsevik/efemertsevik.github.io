@@ -317,6 +317,8 @@ let grid = null, axes = null, boxHelper = null, size = 100, center = new THREE.V
 const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
 const state = { wire: false, grid: true, axes: false, box: false, cut: false, flip: false, parts: [], partsB: [], cmp: null };
 const DEFAULT_COLOR = 0xb9a6ff;
+// ölçüm durumu: çizim döngüsü başlamadan önce tanımlı olmalı
+const meas = { tool: null, pts: [], tmp: [], items: [], n: 0 }, labels = [], ray = new THREE.Raycaster();
 
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(stage); resize();
@@ -489,7 +491,7 @@ function updateProps() {
 $("#com_show").addEventListener("click", () => { const b = $("#com_show"); b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "Merkezi gizle" : "Merkezi göster"; comGroup.visible = b.classList.contains("on") && !!state.props; });
 
 /* ---- ölçüm ---- */
-const meas = { tool: null, pts: [], tmp: [], items: [], n: 0 }, labels = [], ray = new THREE.Raycaster();
+
 function clearMeasures() { meas.items.forEach(it => removeItem(it, true)); meas.items = []; cancelPending(); setTool(null); renderMeasList(); }
 function removeItem(it) { it.objs.forEach(o => { mGroup.remove(o); if (o.geometry) o.geometry.dispose(); }); const i = labels.indexOf(it.label); if (i >= 0) labels.splice(i, 1); if (it.label) it.label.el.remove(); }
 function cancelPending() { meas.tmp.forEach(o => { mGroup.remove(o); o.geometry.dispose(); }); meas.tmp = []; meas.pts = []; }
@@ -666,7 +668,9 @@ $("#pick").addEventListener("click", () => $("#file").click());
 $("#file").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) openFile(f); });
 ["dragenter", "dragover"].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $("#drop").classList.add("over"); }));
 ["dragleave", "drop"].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $("#drop").classList.remove("over"); }));
-stage.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) openFile(f); });
+// sayfanın neresine bırakılırsa bırakılsın tarayıcı dosyayı kendisi açmasın; model burada açılsın
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => { e.preventDefault(); $("#drop").classList.remove("over"); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) openFile(f); });
 /* ---- panelin içine gömülü kullanım (?embed=1): dosyalar postMessage ile gelir ---- */
 const EMBED = new URLSearchParams(location.search).has("embed");
 if (EMBED) { document.body.classList.add("embed"); $("#drop").querySelector("div").innerHTML = "<b>Yukarıdan bir dosya seçin</b>3B modeller panelden açılır.<small>STEP · STP · STL · OBJ · 3MF</small>"; }
