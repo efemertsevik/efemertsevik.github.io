@@ -1,29 +1,711 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Slicer — Kiri:Moto</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3B Görüntüleyici · STEP, STL, OBJ, 3MF</title>
+<meta name="description" content="STEP, STP, STL, OBJ ve 3MF dosyalarını tarayıcıda açın; ölçü, hacim ve kesit görün. Dosya cihazınızdan çıkmaz.">
+<style>
+:root{--bg:#0d0820;--panel:rgba(30,18,64,.72);--line:rgba(167,139,250,.28);--ink:#efeaff;--mut:#a79ccf;--acc:#a78bfa;--acc2:#8b5cf6;--bad:#fb7185;--ok:#4ade80}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px 700px at 20% -10%,#2a1666 0,var(--bg) 60%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(13,8,32,.6);backdrop-filter:blur(8px);flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.01em}
+header .sp{flex:1}
+.btn{appearance:none;border:1px solid var(--line);background:rgba(167,139,250,.12);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--acc);background:rgba(167,139,250,.22)}
+.btn.primary{background:linear-gradient(180deg,var(--acc2),#6d3fe0);border-color:transparent}
+.btn.on{border-color:var(--acc);background:rgba(167,139,250,.32)}
+.btn.sm{padding:5px 9px;font-size:12.5px}
+main{flex:1;display:grid;grid-template-columns:1fr 300px;min-height:0}
+#stage{position:relative;min-height:0;min-width:0}
+canvas{display:block;width:100%;height:100%;outline:none}
+#drop{position:absolute;inset:16px;border:2px dashed var(--line);border-radius:18px;display:grid;place-items:center;text-align:center;color:var(--mut);background:rgba(13,8,32,.35);transition:.15s;padding:20px}
+#drop.over{border-color:var(--acc);background:rgba(167,139,250,.14);color:var(--ink)}
+#drop b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+#drop small{display:block;margin-top:10px}
+#busy{position:absolute;inset:0;display:none;place-items:center;background:rgba(13,8,32,.6);text-align:center;z-index:5;padding:20px}
+#busy.on{display:grid}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:r .8s linear infinite;margin:0 auto 12px}
+@keyframes r{to{transform:rotate(360deg)}}
+#msg{position:absolute;left:16px;right:16px;top:16px;display:none;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.5);color:#ffd4da;border-radius:12px;padding:10px 12px;z-index:6}
+#msg.on{display:block}
+aside{border-left:1px solid var(--line);background:var(--panel);padding:14px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.sec h2{font-size:11px;letter-spacing:.12em;color:var(--mut);margin:0 0 8px;font-weight:700;text-transform:uppercase}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label.sl{display:grid;gap:4px;color:var(--mut);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--acc2)}
+select{background:rgba(167,139,250,.12);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit}
+.hint{color:var(--mut);font-size:12px}
+footer{padding:6px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+footer a{color:#cdbfff}
+.parts{display:grid;gap:4px;max-height:140px;overflow:auto}
+.parts label{display:flex;gap:6px;align-items:center;font-size:12.5px}
+.parts span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.lbl{position:absolute;left:0;top:0;pointer-events:none;background:rgba(13,8,32,.88);border:1px solid var(--acc);border-radius:8px;padding:2px 7px;font-size:12px;white-space:nowrap;z-index:3;font-variant-numeric:tabular-nums}
+.mlist{display:grid;gap:4px;margin-top:8px}
+.mlist div{display:flex;gap:6px;align-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mlist span{flex:1;min-width:0}
+.mlist button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:0 4px}
+.ramp{height:8px;border-radius:6px;background:linear-gradient(90deg,hsl(238,100%,50%),hsl(120,100%,50%),hsl(60,100%,50%),hsl(0,100%,50%));margin:6px 0 2px}
+.ramp+div{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px}
+.chk{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink)}
+input[type=number]{background:rgba(167,139,250,.12);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit}
+body.measuring canvas{cursor:crosshair}
+body.embed header,body.embed footer{display:none}
+body.embed aside{padding:12px}
+@media(max-width:820px){
+  body{overflow:auto}
+  main{grid-template-columns:1fr;grid-template-rows:62vh auto}
+  aside{border-left:0;border-top:1px solid var(--line)}
+}
+</style>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
 </head>
 <body>
-  <iframe
-    src="https://grid.space/kiri/"
-    title="Kiri:Moto 3D Slicer"
-    allow="fullscreen; clipboard-read; clipboard-write">
-  </iframe>
+<header>
+  <h1>3B Görüntüleyici</h1>
+  <span class="hint">STEP · STP · STL · OBJ · 3MF</span>
+  <span class="sp"></span>
+  <button class="btn primary" id="pick">Dosya aç</button>
+  <input id="file" type="file" accept=".step,.stp,.stl,.obj,.3mf" hidden>
+  <input id="file2" type="file" accept=".step,.stp,.stl,.obj,.3mf" hidden>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="cv" tabindex="0"></canvas>
+    <div id="drop"><div><b>Dosyayı buraya sürükleyin</b>veya sağ üstten "Dosya aç"<small>.step · .stp · .stl · .obj · .3mf<br>Dosya cihazınızdan çıkmaz, her şey tarayıcıda işlenir.</small></div></div>
+    <div id="busy"><div><div class="spin"></div><div id="busytxt">Yükleniyor…</div></div></div>
+    <div id="msg"></div>
+  </div>
+  <aside>
+    <div class="sec"><h2>Model</h2>
+      <dl>
+        <dt>Dosya</dt><dd id="i_name">–</dd>
+        <dt>Üçgen</dt><dd id="i_tri">–</dd>
+        <dt>X × Y × Z</dt><dd id="i_dim">–</dd>
+        <dt>Hacim</dt><dd id="i_vol">–</dd>
+        <dt>Yüzey alanı</dt><dd id="i_area">–</dd>
+        <dt>Kütle (yaklaşık)</dt><dd id="i_mass">–</dd>
+      </dl>
+      <p class="hint" id="i_note" style="margin:8px 0 0">Birim varsayımı: milimetre.</p>
+    </div>
+    <div class="sec"><h2>Malzeme</h2>
+      <div class="row" style="margin-bottom:6px"><select id="mat_all" style="flex:1;min-width:0"></select></div>
+      <label class="sl" id="custrow" style="display:none"><span>Özel yoğunluk (g/cm³)</span><input type="number" id="cust" min="0.01" max="30" step="0.01" value="1.00" style="background:rgba(167,139,250,.12);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit"></label>
+      <p class="hint" style="margin:6px 0 0">Kütle = hacim × yoğunluk; içi dolu parça varsayılır. Boşluklu/kafesli ya da %dolgulu baskıda gerçek kütle daha düşüktür. Yoğunluklar tipik değerlerdir.</p>
+    </div>
+    <div class="sec" id="partsec" style="display:none"><h2>Parçalar</h2><div class="parts" id="parts"></div></div>
+    <div class="sec"><h2>Bakış</h2>
+      <div class="row">
+        <button class="btn sm" data-view="iso">İzometrik</button>
+        <button class="btn sm" data-view="front">Ön</button>
+        <button class="btn sm" data-view="top">Üst</button>
+        <button class="btn sm" data-view="right">Sağ</button>
+        <button class="btn sm" id="fit">Sığdır</button>
+      </div>
+    </div>
+    <div class="sec"><h2>Görünüm</h2>
+      <div class="row">
+        <button class="btn sm on" id="t_shade">Gölgeli</button>
+        <button class="btn sm" id="t_wire">Tel kafes</button>
+        <button class="btn sm on" id="t_grid">Izgara</button>
+        <button class="btn sm" id="t_axes">Eksenler</button>
+        <button class="btn sm" id="t_box">Sınır kutusu</button>
+      </div>
+    </div>
+    <div class="sec"><h2>Kesit</h2>
+      <div class="row" style="margin-bottom:8px">
+        <select id="cut_ax"><option value="x">X düzlemi</option><option value="y">Y düzlemi</option><option value="z" selected>Z düzlemi</option></select>
+        <button class="btn sm" id="cut_on">Kapalı</button>
+        <button class="btn sm" id="cut_flip">Yönü çevir</button>
+      </div>
+      <label class="sl"><span>Konum: <b id="cut_val">–</b> mm</span><input type="range" id="cut" min="0" max="1000" value="500" disabled></label>
+    </div>
+    <div class="sec"><h2>Kütle özellikleri</h2>
+      <dl>
+        <dt>Ağırlık merkezi</dt><dd id="p_com">–</dd>
+        <dt>Ixx · Iyy · Izz</dt><dd id="p_diag">–</dd>
+        <dt>Ixy · Ixz · Iyz</dt><dd id="p_off">–</dd>
+        <dt>Asal I₁ · I₂ · I₃</dt><dd id="p_prin">–</dd>
+      </dl>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="com_show">Merkezi göster</button></div>
+      <p class="hint" id="p_note" style="margin:6px 0 0">Malzeme seçince hesaplanır. Birim: kg·m², ağırlık merkezi modelin koordinatında (mm).</p>
+    </div>
+    <div class="sec"><h2>Ölçüm</h2>
+      <div class="row">
+        <button class="btn sm" id="m_dist">Mesafe (2 nokta)</button>
+        <button class="btn sm" id="m_circ">Çap / yarıçap (3 nokta)</button>
+        <button class="btn sm" id="m_clear">Temizle</button>
+      </div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="m_snap" checked> Köşeye yakala</label>
+      <p class="hint" id="m_hint" style="margin:6px 0 0">Bir araç seçip modele tıklayın. Çap için delik ya da dairenin kenarından üç nokta seçin.</p>
+      <div class="mlist" id="m_list"></div>
+    </div>
+    <div class="sec"><h2>Karşılaştır (A ↔ B)</h2>
+      <div class="row"><button class="btn sm" id="cmp_open">Model B aç…</button><button class="btn sm" id="cmp_close" style="display:none">Kapat</button></div>
+      <div id="cmp_box" style="display:none;margin-top:8px">
+        <label class="chk"><input type="checkbox" id="cmp_align" checked> Merkezleri hizala</label>
+        <div class="row" style="margin:6px 0"><label class="chk"><input type="checkbox" id="cmp_a" checked> A göster</label><label class="chk"><input type="checkbox" id="cmp_b" checked> B göster (turuncu)</label></div>
+        <button class="btn sm" id="cmp_heat">Sapma haritası</button>
+        <div id="cmp_heatbox" style="display:none">
+          <label class="sl" style="margin-top:8px"><span>Tolerans: <b id="cmp_tolv">–</b> mm</span><input type="range" id="cmp_tol" min="0" max="1000" value="566"></label>
+          <div class="ramp"></div><div><span>0</span><span id="cmp_tolmax">–</span></div>
+          <p class="hint" style="margin:6px 0 0">A'nın B'den uzak yeri: kaldırılan malzeme. B'nin A'dan uzak yeri: eklenen malzeme. Değerler örneklemeyle yaklaşıktır (çözünürlük <b id="cmp_res">–</b> mm).</p>
+        </div>
+        <dl style="margin-top:8px" id="cmp_dl"></dl>
+      </div>
+    </div>
+    <p class="hint">Fare: sol tuş döndür · sağ tuş kaydır · tekerlek yakınlaştır. Dokunmatik: bir parmak döndür, iki parmak kaydır/yakınlaştır.</p>
+  </aside>
+</main>
+<footer>
+  <span>Dilimlemek için: <a href="https://grid.space/kiri/" target="_blank" rel="noopener">Kiri:Moto</a></span>
+  <span>·</span><span>STEP dönüştürme OpenCascade (occt-import-js) ile yapılır; ilk STEP dosyasında yaklaşık 8 MB bileşen indirilir.</span>
+</footer>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { ThreeMFLoader } from "three/addons/loaders/3MFLoader.js";
+
+/* <PURE> saf hesaplar (tarayıcısız test edilir) */
+function triStats(pos, idx) {
+  // pos: düz [x,y,z,...] dizisi; idx: üçgen indeksleri ya da null (ardışık üçgenler)
+  const n = idx ? idx.length : pos.length / 3;
+  let vol = 0, area = 0;
+  const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  const P = i => { const k = (idx ? idx[i] : i) * 3; return [pos[k], pos[k + 1], pos[k + 2]]; };
+  for (let i = 0; i + 2 < n; i += 3) {
+    const a = P(i), b = P(i + 1), c = P(i + 2);
+    for (const p of [a, b, c]) for (let k = 0; k < 3; k++) { if (p[k] < min[k]) min[k] = p[k]; if (p[k] > max[k]) max[k] = p[k]; }
+    vol += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    area += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+  }
+  return { tris: Math.floor(n / 3), vol, area, min, max };
+}
+function mergeStats(list) {
+  const r = { tris: 0, vol: 0, area: 0, min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
+  for (const s of list) { r.tris += s.tris; r.vol += s.vol; r.area += s.area; for (let k = 0; k < 3; k++) { r.min[k] = Math.min(r.min[k], s.min[k]); r.max[k] = Math.max(r.max[k], s.max[k]); } }
+  r.vol = Math.abs(r.vol);
+  return r;
+}
+const MATS = [["al", "Alüminyum 6061", 2.70], ["st", "Çelik (yapı, C45)", 7.85], ["ss", "Paslanmaz çelik 304", 8.00], ["ti", "Titanyum Ti-6Al-4V", 4.43], ["in", "Inconel 718", 8.19], ["cu", "Bakır", 8.96], ["br", "Pirinç", 8.50], ["cf", "Karbon fiber kompozit", 1.60], ["pla", "PLA", 1.24], ["abs", "ABS", 1.04], ["petg", "PETG", 1.27], ["pa", "Naylon (PA12)", 1.01], ["custom", "Özel yoğunluk…", null]];
+const fmtMass = g => g >= 1000 ? fmt(g / 1000, 3) + " kg" : fmt(g, 2) + " g";
+const fmt = (v, d = 2) => Number.isFinite(v) ? v.toLocaleString("tr-TR", { maximumFractionDigits: d }) : "–";
+function extOf(n) { const m = /\.([^.]+)$/.exec(n || ""); return m ? m[1].toLowerCase() : ""; }
+function massProps(pos, idx) {
+  // Kapalı ağ için hacim, ∫x dV ve ∫x xᵀ dV (orijine göre). Dış normal yönü ters ise işaret düzeltilir.
+  const n = idx ? idx.length : pos.length / 3;
+  let V = 0; const m1 = [0, 0, 0], S = [0, 0, 0, 0, 0, 0];   // S: xx,yy,zz,xy,xz,yz
+  for (let i = 0; i + 2 < n; i += 3) {
+    const ia = (idx ? idx[i] : i) * 3, ib = (idx ? idx[i + 1] : i + 1) * 3, ic = (idx ? idx[i + 2] : i + 2) * 3;
+    const a0 = pos[ia], a1 = pos[ia + 1], a2 = pos[ia + 2], b0 = pos[ib], b1 = pos[ib + 1], b2 = pos[ib + 2], c0 = pos[ic], c1 = pos[ic + 1], c2 = pos[ic + 2];
+    const v = (a0 * (b1 * c2 - b2 * c1) - a1 * (b0 * c2 - b2 * c0) + a2 * (b0 * c1 - b1 * c0)) / 6;
+    V += v;
+    const s0 = a0 + b0 + c0, s1 = a1 + b1 + c1, s2 = a2 + b2 + c2;
+    m1[0] += v * s0 / 4; m1[1] += v * s1 / 4; m1[2] += v * s2 / 4;
+    const k = v / 20;
+    S[0] += k * (a0 * a0 + b0 * b0 + c0 * c0 + s0 * s0); S[1] += k * (a1 * a1 + b1 * b1 + c1 * c1 + s1 * s1); S[2] += k * (a2 * a2 + b2 * b2 + c2 * c2 + s2 * s2);
+    S[3] += k * (a0 * a1 + b0 * b1 + c0 * c1 + s0 * s1); S[4] += k * (a0 * a2 + b0 * b2 + c0 * c2 + s0 * s2); S[5] += k * (a1 * a2 + b1 * b2 + c1 * c2 + s1 * s2);
+  }
+  const sg = V < 0 ? -1 : 1;
+  return { vol: V * sg, m1: m1.map(x => x * sg), S: S.map(x => x * sg) };
+}
+function combineProps(parts) {
+  // parts: [{vol (mm³), m1, S, rho (g/cm³)}] → kütle (g), ağırlık merkezi (mm), COM etrafında atalet tensörü (g·mm²)
+  let M = 0; const F = [0, 0, 0], C = [0, 0, 0, 0, 0, 0];
+  for (const p of parts) { const k = p.rho / 1000; M += k * p.vol; for (let i = 0; i < 3; i++) F[i] += k * p.m1[i]; for (let i = 0; i < 6; i++) C[i] += k * p.S[i]; }
+  if (!(M > 0)) return null;
+  const c = F.map(x => x / M);
+  const Cc = [C[0] - M * c[0] * c[0], C[1] - M * c[1] * c[1], C[2] - M * c[2] * c[2], C[3] - M * c[0] * c[1], C[4] - M * c[0] * c[2], C[5] - M * c[1] * c[2]];
+  return { M, com: c, I: [Cc[1] + Cc[2], Cc[0] + Cc[2], Cc[0] + Cc[1], -Cc[3], -Cc[4], -Cc[5]] };   // Ixx,Iyy,Izz,Ixy,Ixz,Iyz
+}
+function eig3(a) {
+  const [axx, ayy, azz, axy, axz, ayz] = a, p1 = axy * axy + axz * axz + ayz * ayz, tr = axx + ayy + azz;
+  if (p1 <= 1e-24 * Math.max(1, tr * tr)) return [axx, ayy, azz].sort((x, y) => x - y);
+  const q = tr / 3, p2 = (axx - q) ** 2 + (ayy - q) ** 2 + (azz - q) ** 2 + 2 * p1, p = Math.sqrt(p2 / 6);
+  const bxx = (axx - q) / p, byy = (ayy - q) / p, bzz = (azz - q) / p, bxy = axy / p, bxz = axz / p, byz = ayz / p;
+  const det = bxx * (byy * bzz - byz * byz) - bxy * (bxy * bzz - byz * bxz) + bxz * (bxy * byz - byy * bxz);
+  const r = Math.max(-1, Math.min(1, det / 2)), phi = Math.acos(r) / 3;
+  const e1 = q + 2 * p * Math.cos(phi), e3 = q + 2 * p * Math.cos(phi + 2 * Math.PI / 3), e2 = 3 * q - e1 - e3;
+  return [e3, e2, e1];
+}
+function circleFrom3(p, q, r) {
+  const ax = q[0] - p[0], ay = q[1] - p[1], az = q[2] - p[2], bx = r[0] - p[0], by = r[1] - p[1], bz = r[2] - p[2];
+  const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx, c2 = cx * cx + cy * cy + cz * cz;
+  const a2 = ax * ax + ay * ay + az * az, b2 = bx * bx + by * by + bz * bz;
+  if (c2 < 1e-12 * a2 * b2 || c2 === 0) return null;       // neredeyse aynı doğru üzerinde
+  // merkez = p + ((|a|² b − |b|² a) × (a × b)) / (2 |a×b|²)
+  const tx = a2 * bx - b2 * ax, ty = a2 * by - b2 * ay, tz = a2 * bz - b2 * az;   // |a|² b − |b|² a
+  const ox = (ty * cz - tz * cy) / (2 * c2), oy = (tz * cx - tx * cz) / (2 * c2), oz = (tx * cy - ty * cx) / (2 * c2);
+  // (|a|²b − |b|²a) × (a×b) / (2|a×b|²) merkezin p'ye göre ofsetidir
+  const center = [p[0] + ox, p[1] + oy, p[2] + oz];
+  return { r: Math.hypot(ox, oy, oz), center, normal: [cx / Math.sqrt(c2), cy / Math.sqrt(c2), cz / Math.sqrt(c2)] };
+}
+function sampleSurface(pos, idx, spacing, cap) {
+  // üçgenleri ~spacing aralıklı noktalarla örnekler (köşeler dahil); toplam sayı cap'i aşarsa aralık büyütülür
+  const n = idx ? idx.length : pos.length / 3, P = i => (idx ? idx[i] : i) * 3;
+  const areas = new Float64Array(Math.floor(n / 3)); let tot = 0;
+  for (let t = 0, i = 0; i + 2 < n; i += 3, t++) {
+    const a = P(i), b = P(i + 1), c = P(i + 2), ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2], vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    areas[t] = 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); tot += areas[t];
+  }
+  let sp = spacing; if (tot / (sp * sp) > cap) sp = Math.sqrt(tot / cap);
+  const out = [];
+  for (let t = 0, i = 0; i + 2 < n; i += 3, t++) {
+    const a = P(i), b = P(i + 1), c = P(i + 2), k = Math.min(200, Math.max(1, Math.ceil(Math.sqrt(2 * areas[t]) / sp)));
+    for (let u = 0; u <= k; u++) for (let v = 0; u + v <= k; v++) {
+      const w = k - u - v, fu = u / k, fv = v / k, fw = w / k;
+      out.push(pos[a] * fw + pos[b] * fu + pos[c] * fv, pos[a + 1] * fw + pos[b + 1] * fu + pos[c + 1] * fv, pos[a + 2] * fw + pos[b + 2] * fu + pos[c + 2] * fv);
+    }
+  }
+  return { pts: Float32Array.from(out), spacing: sp };
+}
+function makeGrid(pts, cell) {
+  const m = new Map(), key = (x, y, z) => ((x + 2048) * 4096 + (y + 2048)) * 4096 + (z + 2048);
+  for (let i = 0; i < pts.length; i += 3) { const k = key(Math.floor(pts[i] / cell), Math.floor(pts[i + 1] / cell), Math.floor(pts[i + 2] / cell)); let l = m.get(k); if (!l) m.set(k, l = []); l.push(i); }
+  return { m, cell, pts, key };
+}
+function nearestDist(g, x, y, z, cap) {
+  const { m, cell, pts, key } = g, cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell), maxR = Math.ceil(cap / cell) + 1;
+  let best = Infinity;
+  for (let r = 0; r <= maxR; r++) {
+    if (r > 0 && (r - 1) * cell > best) break;          // daha uzak halkalar iyileştiremez
+    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) for (let dz = -r; dz <= r; dz++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz)) !== r) continue;
+      const l = m.get(key(cx + dx, cy + dy, cz + dz)); if (!l) continue;
+      for (const i of l) { const d = Math.hypot(pts[i] - x, pts[i + 1] - y, pts[i + 2] - z); if (d < best) best = d; }
+    }
+  }
+  return Math.min(best, cap);
+}
+/* </PURE> */
+
+const $ = s => document.querySelector(s);
+const cv = $("#cv"), stage = $("#stage");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1e6);
+camera.up.set(0, 0, 1);   // CAD/STEP/STL: Z yukarı (OrbitControls'tan önce ayarlanmalı)
+const controls = new OrbitControls(camera, cv);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3b2a78, 0.85));
+const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(1, 2, 3); scene.add(key);
+const fill = new THREE.DirectionalLight(0xb9a6ff, 0.45); fill.position.set(-2, -1, -2); scene.add(fill);
+camera.add(key); scene.add(camera);
+
+const root = new THREE.Group(); scene.add(root);          // model A
+const rootB = new THREE.Group(); scene.add(rootB);        // karşılaştırma modeli B
+const mGroup = new THREE.Group(); scene.add(mGroup);      // ölçüm işaretleri
+const comGroup = new THREE.Group(); comGroup.visible = false; scene.add(comGroup);
+let grid = null, axes = null, boxHelper = null, size = 100, center = new THREE.Vector3();
+const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const state = { wire: false, grid: true, axes: false, box: false, cut: false, flip: false, parts: [], partsB: [], cmp: null };
+const DEFAULT_COLOR = 0xb9a6ff;
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); updateLabels(); })();
+
+function showMsg(t) { const m = $("#msg"); m.textContent = t; m.classList.toggle("on", !!t); }
+function busy(t) { $("#busy").classList.toggle("on", !!t); if (t) $("#busytxt").textContent = t; }
+const tick = () => new Promise(r => setTimeout(r, 30));
+
+function disposeGroup(g) { g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); }); g.clear(); }
+function clearModel() { disposeGroup(root); state.parts = []; clearB(); clearMeasures(); }
+function clearB() { disposeGroup(rootB); rootB.position.set(0, 0, 0); state.partsB = []; state.cmp = null; updateCmpUI(); }
+let tgt = "A";   // yüklenen modelin hedefi: A (ana) ya da B (karşılaştırma)
+const CMP_COLOR = 0xfb923c;
+function makeMat(color) {
+  return new THREE.MeshStandardMaterial({ color, metalness: 0.15, roughness: 0.55, side: THREE.DoubleSide, flatShading: false, wireframe: state.wire, clippingPlanes: state.cut ? [plane] : [] });
+}
+function addMesh(geo, name, color) {
+  if (!geo.attributes.normal) geo.computeVertexNormals();
+  const B = tgt === "B", arr = B ? state.partsB : state.parts, base = B ? CMP_COLOR : (color == null ? DEFAULT_COLOR : color);
+  const m = new THREE.Mesh(geo, makeMat(base)); m.name = name || ("Parça " + (arr.length + 1)); m.userData.base = base;
+  if (B) { m.material.transparent = true; m.material.opacity = 0.6; m.material.depthWrite = false; }
+  (B ? rootB : root).add(m); arr.push(m); return m;
+}
+
+/* ---- yükleyiciler ---- */
+async function readBuf(file) { return new Uint8Array(await file.arrayBuffer()); }
+let occtP = null;
+function loadOcct() {
+  if (occtP) return occtP;
+  occtP = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js";
+    s.onload = () => window.occtimportjs({ locateFile: n => "https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/" + n }).then(res, rej);
+    s.onerror = () => { occtP = null; rej(new Error("STEP bileşeni indirilemedi. İnternet bağlantısını kontrol edip yeniden deneyin.")); };
+    document.head.appendChild(s);
+  });
+  return occtP;
+}
+async function loadStep(file) {
+  busy("STEP dönüştürülüyor… (ilk seferde OpenCascade indirilir, büyük dosyalar birkaç saniye sürebilir)"); await tick();
+  const occt = await loadOcct(); await tick();
+  const res = occt.ReadStepFile(await readBuf(file), { linearUnit: "millimeter", linearDeflectionType: "bounding_box_ratio", linearDeflection: 0.001, angularDeflection: 0.5 });
+  if (!res || !res.success || !res.meshes || !res.meshes.length) throw new Error("STEP dosyası okunamadı (desteklenmeyen ya da bozuk dosya olabilir).");
+  res.meshes.forEach((m, i) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(m.attributes.position.array, 3));
+    if (m.attributes.normal) g.setAttribute("normal", new THREE.Float32BufferAttribute(m.attributes.normal.array, 3));
+    g.setIndex(new THREE.Uint32BufferAttribute(m.index.array, 1));
+    const c = m.color ? new THREE.Color(m.color[0], m.color[1], m.color[2]) : null;
+    addMesh(g, m.name || ("Parça " + (i + 1)), c ? c.getHex() : null);
+  });
+}
+async function loadStl(file) {
+  const g = new STLLoader().parse((await file.arrayBuffer()));
+  addMesh(g, file.name.replace(/\.[^.]+$/, ""));
+}
+async function loadObj(file) {
+  const grp = new OBJLoader().parse(await file.text()); let n = 0;
+  grp.traverse(o => { if (o.isMesh) { o.updateMatrixWorld(true); const g = o.geometry.clone().applyMatrix4(o.matrixWorld); addMesh(g, o.name || ("Parça " + (++n))); } });
+  if (!(tgt === "B" ? state.partsB : state.parts).length) throw new Error("OBJ dosyasında yüzey bulunamadı.");
+}
+async function load3mf(file) {
+  const grp = new ThreeMFLoader().parse(await file.arrayBuffer()); let n = 0;
+  grp.updateMatrixWorld(true);
+  grp.traverse(o => { if (o.isMesh) { const g = o.geometry.clone().applyMatrix4(o.matrixWorld); const c = o.material && o.material.color ? o.material.color.getHex() : null; addMesh(g, o.name || ("Parça " + (++n)), c); } });
+  if (!(tgt === "B" ? state.partsB : state.parts).length) throw new Error("3MF dosyasında yüzey bulunamadı.");
+}
+
+/* ---- model yüklendikten sonra ---- */
+function finish(file) {
+  const per = state.parts.map(m => { const g = m.geometry, pa = g.attributes.position.array, ia = g.index ? g.index.array : null; const t = triStats(pa, ia); m.userData.vol = Math.abs(t.vol); m.userData.mp = massProps(pa, ia); m.userData.mat = $("#mat_all").value; return t; });
+  const stats = mergeStats(per);
+  const bb = new THREE.Box3().setFromObject(root), sz = bb.getSize(new THREE.Vector3());
+  bb.getCenter(center); size = Math.max(sz.x, sz.y, sz.z) || 1;
+  $("#i_name").textContent = file.name; $("#i_name").title = file.name;
+  $("#i_tri").textContent = fmt(stats.tris, 0);
+  $("#i_dim").textContent = `${fmt(sz.x, 1)} × ${fmt(sz.y, 1)} × ${fmt(sz.z, 1)} mm`;
+  $("#i_vol").textContent = stats.vol > 0 ? `${fmt(stats.vol / 1000, 2)} cm³` : "–";
+  $("#i_area").textContent = `${fmt(stats.area / 100, 2)} cm²`;
+  $("#i_note").textContent = ["step", "stp"].includes(extOf(file.name)) ? "STEP: milimetreye çevrildi." : "Birim varsayımı: milimetre. Hacim, kapalı (su geçirmez) ağlarda doğrudur.";
+  // parça listesi
+  $("#partsec").style.display = state.parts.length > 1 ? "" : "none";
+  $("#parts").innerHTML = "";
+  state.parts.forEach((m, i) => {
+    const l = document.createElement("label"), c = document.createElement("input"), s = document.createElement("span");
+    c.type = "checkbox"; c.checked = true; c.addEventListener("change", () => { m.visible = c.checked; updateMass(); });
+    const sel = document.createElement("select"), ms = document.createElement("small");
+    sel.style.cssText = "max-width:104px;font-size:12px;padding:3px 4px"; sel.innerHTML = matOptions(); sel.value = m.userData.mat;
+    sel.addEventListener("change", () => { m.userData.mat = sel.value; updateMass(); });
+    m.userData.massEl = ms; m.userData.sel = sel; ms.style.cssText = "color:var(--mut);white-space:nowrap";
+    s.textContent = m.name; s.title = m.name; s.style.flex = "1"; l.append(c, s, sel, ms); $("#parts").appendChild(l);
+  });
+  // ızgara, eksen, kutu
+  [grid, axes, boxHelper].forEach(o => o && scene.remove(o));
+  const step = niceStep(size / 10), gs = Math.ceil(size * 2 / step) * step;
+  grid = new THREE.GridHelper(gs, Math.round(gs / step), 0x8b5cf6, 0x3b2a78); grid.rotation.x = Math.PI / 2; grid.position.set(center.x, center.y, bb.min.z);
+  axes = new THREE.AxesHelper(size * 0.6); axes.position.set(bb.min.x, bb.min.y, bb.min.z);
+  boxHelper = new THREE.Box3Helper(bb, 0xc084fc);
+  grid.visible = state.grid; axes.visible = state.axes; boxHelper.visible = state.box;
+  scene.add(grid, axes, boxHelper);
+  camera.near = size / 1000; camera.far = size * 200; camera.updateProjectionMatrix();
+  setView("iso"); setCutRange(); updateMass(); markR = size * 0.006; buildCom();
+  $("#drop").style.display = "none";
+}
+function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+
+async function openFile(file, which = "A") {
+  showMsg("");
+  const ext = extOf(file.name);
+  if (!["step", "stp", "stl", "obj", "3mf"].includes(ext)) return showMsg(`"${file.name}" desteklenmiyor. Desteklenen türler: STEP, STP, STL, OBJ, 3MF.`);
+  if (file.size > 300 * 1048576) return showMsg("Dosya 300 MB'tan büyük; tarayıcıda açılamaz.");
+  if (which === "A") clearModel(); else { if (!state.parts.length) return showMsg("Önce ana modeli (A) açın."); clearB(); }
+  tgt = which; busy("Okunuyor…"); await tick();
+  try {
+    if (ext === "step" || ext === "stp") await loadStep(file);
+    else if (ext === "stl") await loadStl(file);
+    else if (ext === "obj") await loadObj(file);
+    else await load3mf(file);
+    if (which === "A") finish(file); else finishB(file);
+    tgt = "A"; busy(""); return true;
+  } catch (e) { console.error(e); if (which === "A") { clearModel(); $("#drop").style.display = ""; } else clearB(); showMsg(e && e.message ? e.message : "Dosya açılamadı."); }
+  tgt = "A"; busy(""); return false;
+}
+
+/* ---- malzeme ve kütle ---- */
+const matOptions = () => `<option value="none">— seçin —</option>` + MATS.map(([k, n, d]) => `<option value="${k}">${n}${d ? " · " + String(d).replace(".", ",") : ""}</option>`).join("");
+$("#mat_all").innerHTML = matOptions();
+state.custom = 1;
+function density(m) { const k = m.userData.mat || "none"; if (k === "none") return null; if (k === "custom") return state.custom; return MATS.find(x => x[0] === k)[2]; }
+function updateMass() {
+  let tot = 0, any = false;
+  state.parts.forEach(m => { const d = density(m), v = m.userData.vol || 0, mass = d == null ? null : v / 1000 * d;
+    if (m.userData.massEl) m.userData.massEl.textContent = mass == null ? "" : "≈ " + fmtMass(mass);
+    if (mass != null && m.visible !== false) { tot += mass; any = true; } });
+  $("#i_mass").textContent = any ? "≈ " + fmtMass(tot) : "–";
+  updateProps();
+  $("#custrow").style.display = (state.parts.some(m => m.userData.mat === "custom") || $("#mat_all").value === "custom") ? "" : "none";
+}
+$("#mat_all").addEventListener("change", e => { state.parts.forEach(m => { m.userData.mat = e.target.value; if (m.userData.sel) m.userData.sel.value = e.target.value; }); updateMass(); });
+$("#cust").addEventListener("input", e => { const v = parseFloat(e.target.value.replace(",", ".")); state.custom = v > 0 ? v : 0; updateMass(); });
+
+/* ---- kütle özellikleri: ağırlık merkezi ve atalet ---- */
+const fmtI = v => (v * 1e-9).toExponential(3).replace(".", ",");      // g·mm² → kg·m²
+let markR = 1;
+function buildCom() {
+  disposeGroup(comGroup);
+  const mat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, depthTest: false, transparent: true });
+  const s = new THREE.Mesh(new THREE.SphereGeometry(markR * 1.6, 16, 12), mat); s.renderOrder = 20; comGroup.add(s);
+  [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach(d => {
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...d).multiplyScalar(-markR * 6), new THREE.Vector3(...d).multiplyScalar(markR * 6)]);
+    const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x22d3ee, depthTest: false })); l.renderOrder = 20; comGroup.add(l);
+  });
+}
+state.props = null;
+function updateProps() {
+  const withMat = state.parts.filter(m => m.visible !== false && m.userData.mp && density(m) != null);
+  const use = withMat.length ? withMat.map(m => ({ ...m.userData.mp, rho: density(m) })) : state.parts.filter(m => m.visible !== false && m.userData.mp).map(m => ({ ...m.userData.mp, rho: 1 }));
+  const r = use.length ? combineProps(use) : null; state.props = r;
+  const geo = !withMat.length;
+  if (!r) { ["p_com", "p_diag", "p_off", "p_prin"].forEach(i => $("#" + i).textContent = "–"); comGroup.visible = false; return; }
+  const I = r.I, pr = eig3(I);
+  $("#p_com").textContent = r.com.map(v => fmt(v, 2)).join(" · ") + " mm";
+  $("#p_diag").textContent = [I[0], I[1], I[2]].map(fmtI).join(" · ");
+  $("#p_off").textContent = [I[3], I[4], I[5]].map(fmtI).join(" · ");
+  $("#p_prin").textContent = pr.map(fmtI).join(" · ");
+  $("#p_note").textContent = geo ? "Malzeme seçilmedi: yalnızca geometrik merkez gösteriliyor (atalet birim yoğunlukla, anlamsız). Birim: kg·m²." : "Atalet tensörü ağırlık merkezi etrafında, modelin eksenlerinde. Birim: kg·m². Ağırlık merkezi: mm. İçi dolu varsayım.";
+  comGroup.position.set(...r.com); comGroup.visible = $("#com_show").classList.contains("on");
+}
+$("#com_show").addEventListener("click", () => { const b = $("#com_show"); b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "Merkezi gizle" : "Merkezi göster"; comGroup.visible = b.classList.contains("on") && !!state.props; });
+
+/* ---- ölçüm ---- */
+const meas = { tool: null, pts: [], tmp: [], items: [], n: 0 }, labels = [], ray = new THREE.Raycaster();
+function clearMeasures() { meas.items.forEach(it => removeItem(it, true)); meas.items = []; cancelPending(); setTool(null); renderMeasList(); }
+function removeItem(it) { it.objs.forEach(o => { mGroup.remove(o); if (o.geometry) o.geometry.dispose(); }); const i = labels.indexOf(it.label); if (i >= 0) labels.splice(i, 1); if (it.label) it.label.el.remove(); }
+function cancelPending() { meas.tmp.forEach(o => { mGroup.remove(o); o.geometry.dispose(); }); meas.tmp = []; meas.pts = []; }
+const markMat = () => new THREE.MeshBasicMaterial({ color: 0xfacc15, depthTest: false, transparent: true });
+function marker(p) { const m = new THREE.Mesh(new THREE.SphereGeometry(markR, 12, 8), markMat()); m.position.copy(p); m.renderOrder = 30; mGroup.add(m); return m; }
+function addLabel(text, pos) { const el = document.createElement("div"); el.className = "lbl"; el.textContent = text; stage.appendChild(el); const l = { el, pos: pos.clone() }; labels.push(l); return l; }
+function updateLabels() {
+  if (!labels.length) return; const w = stage.clientWidth, h = stage.clientHeight;
+  for (const l of labels) { const v = l.pos.clone().project(camera), vis = v.z > -1 && v.z < 1; l.el.style.display = vis ? "" : "none"; if (vis) l.el.style.transform = `translate(${(v.x * 0.5 + 0.5) * w}px,${(-v.y * 0.5 + 0.5) * h}px) translate(-50%,-130%)`; }
+}
+function setTool(t) {
+  meas.tool = meas.tool === t ? null : t; cancelPending();
+  $("#m_dist").classList.toggle("on", meas.tool === "dist"); $("#m_circ").classList.toggle("on", meas.tool === "circ"); document.body.classList.toggle("measuring", !!meas.tool);
+  $("#m_hint").textContent = meas.tool === "dist" ? "Birinci noktayı seçin (1/2). Esc: iptal." : meas.tool === "circ" ? "Daire kenarında birinci noktayı seçin (1/3). Esc: iptal." : "Bir araç seçip modele tıklayın. Çap için delik ya da dairenin kenarından üç nokta seçin.";
+}
+function pickPoint(ev) {
+  const r = cv.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), camera);
+  const objs = [...state.parts, ...state.partsB].filter(m => m.visible && m.parent && m.parent.visible);
+  const hits = ray.intersectObjects(objs, false).filter(h => !state.cut || plane.distanceToPoint(h.point) >= 0);
+  if (!hits.length) return null;
+  const h = hits[0]; let p = h.point.clone();
+  if ($("#m_snap").checked && h.face) {
+    const pa = h.object.geometry.attributes.position; let best = size * 0.012;
+    [h.face.a, h.face.b, h.face.c].forEach(i => { const v = new THREE.Vector3().fromBufferAttribute(pa, i); h.object.localToWorld(v); const d = v.distanceTo(h.point); if (d < best) { best = d; p = v; } });
+  }
+  return p;
+}
+function addPoint(p) {
+  meas.pts.push(p); meas.tmp.push(marker(p));
+  const need = meas.tool === "dist" ? 2 : 3;
+  if (meas.pts.length < need) { $("#m_hint").textContent = (meas.tool === "dist" ? "İkinci nokta" : meas.pts.length === 1 ? "İkinci nokta" : "Üçüncü nokta") + ` (${meas.pts.length + 1}/${need}).`; return; }
+  const id = ++meas.n, objs = meas.tmp.slice(); meas.tmp = []; let text = "", labelPos, lt;
+  if (meas.tool === "dist") {
+    const [a, b] = meas.pts, d = a.distanceTo(b);
+    const g = new THREE.BufferGeometry().setFromPoints([a, b]), ln = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xfacc15, depthTest: false })); ln.renderOrder = 29; mGroup.add(ln); objs.push(ln);
+    text = `Mesafe ${fmt(d, 3)} mm · Δx ${fmt(Math.abs(b.x - a.x), 2)} Δy ${fmt(Math.abs(b.y - a.y), 2)} Δz ${fmt(Math.abs(b.z - a.z), 2)}`; lt = `${fmt(d, 2)} mm`; labelPos = a.clone().add(b).multiplyScalar(0.5);
+  } else {
+    const c = circleFrom3(meas.pts[0].toArray(), meas.pts[1].toArray(), meas.pts[2].toArray());
+    if (!c) { toastErr("Üç nokta neredeyse aynı doğru üzerinde; daire hesaplanamadı. Kenarda farklı noktalar seçin."); objs.forEach(o => { mGroup.remove(o); o.geometry.dispose(); }); meas.pts = []; return; }
+    const cen = new THREE.Vector3(...c.center), nrm = new THREE.Vector3(...c.normal), u = new THREE.Vector3().subVectors(meas.pts[0], cen).normalize(), v = new THREE.Vector3().crossVectors(nrm, u);
+    const ring = []; for (let i = 0; i <= 96; i++) { const t = i / 96 * Math.PI * 2; ring.push(cen.clone().addScaledVector(u, Math.cos(t) * c.r).addScaledVector(v, Math.sin(t) * c.r)); }
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring), new THREE.LineBasicMaterial({ color: 0xfacc15, depthTest: false })); ln.renderOrder = 29; mGroup.add(ln); objs.push(ln);
+    text = `Çap Ø ${fmt(2 * c.r, 3)} mm · R ${fmt(c.r, 3)} mm · merkez ${c.center.map(x => fmt(x, 1)).join(", ")}`; lt = `Ø ${fmt(2 * c.r, 2)} mm`; labelPos = cen;
+  }
+  const label = addLabel(lt, labelPos); meas.items.push({ id, text, objs, label }); meas.pts = []; renderMeasList();
+  $("#m_hint").textContent = "Ölçüm eklendi. Yeni nokta seçebilir ya da aracı kapatabilirsiniz.";
+}
+function toastErr(t) { showMsg(t); setTimeout(() => showMsg(""), 4500); }
+function renderMeasList() {
+  const l = $("#m_list"); l.innerHTML = "";
+  meas.items.forEach(it => { const d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("button"); s.textContent = it.text; b.textContent = "✕"; b.title = "Sil"; b.addEventListener("click", () => { removeItem(it); meas.items = meas.items.filter(x => x !== it); renderMeasList(); }); d.append(s, b); l.appendChild(d); });
+}
+$("#m_dist").addEventListener("click", () => setTool("dist"));
+$("#m_circ").addEventListener("click", () => setTool("circ"));
+$("#m_clear").addEventListener("click", clearMeasures);
+let downAt = null;
+cv.addEventListener("pointerdown", e => { downAt = { x: e.clientX, y: e.clientY }; });
+cv.addEventListener("pointerup", e => {
+  if (!downAt || !meas.tool || e.button !== 0) { downAt = null; return; }
+  const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y); downAt = null; if (moved > 4) return;
+  const p = pickPoint(e); if (p) addPoint(p);
+});
+window.addEventListener("keydown", e => { if (e.key === "Escape" && meas.tool) { cancelPending(); setTool(null); } });
+
+/* ---- karşılaştırma ---- */
+const toWorld = (m, off) => { const a = m.geometry.attributes.position.array, o = new Float32Array(a.length); for (let i = 0; i < a.length; i += 3) { o[i] = a[i] + off.x; o[i + 1] = a[i + 1] + off.y; o[i + 2] = a[i + 2] + off.z; } return o; };
+function alignB() {
+  rootB.position.set(0, 0, 0); rootB.updateMatrixWorld(true);
+  if ($("#cmp_align").checked && state.partsB.length) { const bA = new THREE.Box3().setFromObject(root), bB = new THREE.Box3().setFromObject(rootB); rootB.position.copy(bA.getCenter(new THREE.Vector3()).sub(bB.getCenter(new THREE.Vector3()))); }
+  rootB.updateMatrixWorld(true);
+}
+function density1() { const k = $("#mat_all").value; return k === "none" ? null : k === "custom" ? state.custom : MATS.find(x => x[0] === k)[2]; }
+function summarize(parts, off) {
+  const per = parts.map(m => { const g = m.geometry, pa = g.attributes.position.array, ia = g.index ? g.index.array : null; return { st: triStats(pa, ia), mp: massProps(pa, ia) }; });
+  const st = mergeStats(per.map(x => x.st)), rho = density1() ?? 1, cp = combineProps(per.map(x => ({ ...x.mp, rho })));
+  return { st, mass: cp ? cp.M : null, com: cp ? cp.com.map((v, i) => v + off.getComponent(i)) : null };
+}
+function updateCmpUI() {
+  const c = state.cmp, has = !!c;
+  $("#cmp_box").style.display = has ? "" : "none"; $("#cmp_close").style.display = has ? "" : "none"; $("#cmp_open").textContent = has ? "Model B'yi değiştir…" : "Model B aç…";
+  if (!has) { $("#cmp_heatbox").style.display = "none"; $("#cmp_heat").classList.remove("on"); root.visible = true; rootB.visible = true; $("#cmp_a").checked = true; $("#cmp_b").checked = true; $("#cmp_dl").innerHTML = ""; return; }
+  const A = c.A, B = c.B, rho = density1(), d = (b, a) => a ? ((b - a) / a * 100) : NaN, sg = v => (v > 0 ? "+" : "") + fmt(v, 1) + "%";
+  const dimA = A.st.max.map((v, i) => v - A.st.min[i]), dimB = B.st.max.map((v, i) => v - B.st.min[i]);
+  const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  let h = row("B dosyası", `<span title="${esc(c.name)}">${esc(c.name)}</span>`)
+    + row("Hacim A → B", `${fmt(A.st.vol / 1000, 2)} → ${fmt(B.st.vol / 1000, 2)} cm³ (${sg(d(B.st.vol, A.st.vol))})`)
+    + row("Yüzey alanı", `${fmt(A.st.area / 100, 1)} → ${fmt(B.st.area / 100, 1)} cm² (${sg(d(B.st.area, A.st.area))})`)
+    + row("Boyut A", dimA.map(v => fmt(v, 1)).join(" × ") + " mm") + row("Boyut B", dimB.map(v => fmt(v, 1)).join(" × ") + " mm");
+  if (A.mass != null && B.mass != null) h += row(`Kütle (${rho == null ? "" : fmt(rho, 2) + " g/cm³"})`, `${fmtMass(A.mass)} → ${fmtMass(B.mass)} (${sg(d(B.mass, A.mass))})`);
+  if (A.com && B.com) h += row("Merkez kayması", fmt(Math.hypot(B.com[0] - A.com[0], B.com[1] - A.com[1], B.com[2] - A.com[2]), 2) + " mm");
+  $("#cmp_dl").innerHTML = h;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function finishB(file) {
+  alignB();
+  state.cmp = { name: file.name, A: summarize(state.parts, root.position), B: summarize(state.partsB, rootB.position), heat: null };
+  $("#cmp_heat").classList.remove("on"); $("#cmp_heatbox").style.display = "none"; updateCmpUI();
+}
+$("#cmp_open").addEventListener("click", () => { if (!state.parts.length) return showMsg("Önce ana modeli (A) açın."); $("#file2").click(); });
+$("#file2").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) openFile(f, "B"); });
+$("#cmp_close").addEventListener("click", () => { setHeat(false); clearB(); });
+$("#cmp_align").addEventListener("change", () => { if (!state.cmp) return; setHeat(false); alignB(); state.cmp.B = summarize(state.partsB, rootB.position); state.cmp.heat = null; updateCmpUI(); });
+$("#cmp_a").addEventListener("change", e => { root.visible = e.target.checked; });
+$("#cmp_b").addEventListener("change", e => { rootB.visible = e.target.checked; });
+const tolOf = () => { const v = +$("#cmp_tol").value; return 0.01 * Math.pow(10, v / 1000 * 3); };
+function paintHeat() {
+  const c = state.cmp; if (!c || !c.heat) return; const tol = tolOf(); $("#cmp_tolv").textContent = fmt(tol, tol < 1 ? 3 : 2); $("#cmp_tolmax").textContent = fmt(tol, tol < 1 ? 3 : 2) + " mm";
+  const col = new THREE.Color();
+  [[state.parts, c.heat.dA], [state.partsB, c.heat.dB]].forEach(([parts, ds]) => parts.forEach((m, i) => {
+    const d = ds[i], cols = new Float32Array(d.length * 3);
+    for (let k = 0; k < d.length; k++) { col.setHSL(0.66 * (1 - Math.min(1, d[k] / tol)), 1, 0.5); cols[k * 3] = col.r; cols[k * 3 + 1] = col.g; cols[k * 3 + 2] = col.b; }
+    m.geometry.setAttribute("color", new THREE.BufferAttribute(cols, 3)); m.material.vertexColors = true; m.material.color.set(0xffffff); m.material.transparent = false; m.material.opacity = 1; m.material.depthWrite = true; m.material.needsUpdate = true;
+  }));
+}
+function unpaintHeat() {
+  [...state.parts, ...state.partsB].forEach(m => { m.material.vertexColors = false; m.material.color.set(m.userData.base); const B = state.partsB.includes(m); m.material.transparent = B; m.material.opacity = B ? 0.6 : 1; m.material.depthWrite = !B; m.material.needsUpdate = true; });
+}
+async function setHeat(on) {
+  const c = state.cmp, b = $("#cmp_heat");
+  if (!on || !c) { b.classList.remove("on"); $("#cmp_heatbox").style.display = "none"; unpaintHeat(); return; }
+  if (!c.heat) {
+    busy("Sapma hesaplanıyor…"); await tick();
+    try {
+      const spacing = size / 400, cap = size * 0.1, cell = size / 50, gather = (parts, off) => parts.map(m => toWorld(m, off));
+      const wA = gather(state.parts, root.position), wB = gather(state.partsB, rootB.position);
+      const smp = (parts, W) => { let all = [], sp = 0; parts.forEach((m, i) => { const r = sampleSurface(W[i], m.geometry.index ? m.geometry.index.array : null, spacing, 400000); all.push(r.pts); sp = Math.max(sp, r.spacing); }); const n = all.reduce((s, a) => s + a.length, 0), o = new Float32Array(n); let k = 0; all.forEach(a => { o.set(a, k); k += a.length; }); return { pts: o, spacing: sp }; };
+      const sA = smp(state.parts, wA), sB = smp(state.partsB, wB), gA = makeGrid(sA.pts, cell), gB = makeGrid(sB.pts, cell);
+      const dist = (W, g) => W.map(w => { const d = new Float32Array(w.length / 3); for (let i = 0; i < d.length; i++) d[i] = nearestDist(g, w[i * 3], w[i * 3 + 1], w[i * 3 + 2], cap); return d; });
+      c.heat = { dA: dist(wA, gB), dB: dist(wB, gA), res: Math.max(sA.spacing, sB.spacing), cap };
+    } catch (e) { console.error(e); busy(""); return showMsg("Sapma hesaplanamadı: " + (e && e.message || e)); }
+    busy("");
+  }
+  b.classList.add("on"); $("#cmp_heatbox").style.display = ""; $("#cmp_res").textContent = fmt(c.heat.res, 2);
+  const mx = Math.max(...c.heat.dA.map(a => a.reduce((s, v) => Math.max(s, v), 0)), ...c.heat.dB.map(a => a.reduce((s, v) => Math.max(s, v), 0)));
+  $("#cmp_tol").value = Math.round(Math.max(0, Math.min(1000, Math.log10(Math.max(0.01, c.heat.res * 2)/0.01) / 3 * 1000)));
+  c.heat.max = mx; paintHeat();
+}
+$("#cmp_heat").addEventListener("click", () => setHeat(!$("#cmp_heat").classList.contains("on")));
+$("#cmp_tol").addEventListener("input", paintHeat);
+
+/* ---- bakış / görünüm / kesit ---- */
+function setView(v) {
+  const d = size * 1.9, dir = { iso: [1, -1.1, 0.9], front: [0, -1, 0], top: [0, -0.001, 1], right: [1, 0, 0] }[v] || [1, -1, 1];
+  const q = new THREE.Vector3(...dir).normalize().multiplyScalar(d);
+  camera.position.copy(center).add(q); controls.target.copy(center); controls.update();
+}
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+$("#fit").addEventListener("click", () => setView("iso"));
+function toggle(btn, key, fn) { btn.addEventListener("click", () => { state[key] = !state[key]; btn.classList.toggle("on", state[key]); fn && fn(); }); }
+$("#t_shade").addEventListener("click", () => { state.wire = false; $("#t_shade").classList.add("on"); $("#t_wire").classList.remove("on"); applyMats(); });
+$("#t_wire").addEventListener("click", () => { state.wire = true; $("#t_wire").classList.add("on"); $("#t_shade").classList.remove("on"); applyMats(); });
+toggle($("#t_grid"), "grid", () => grid && (grid.visible = state.grid));
+toggle($("#t_axes"), "axes", () => axes && (axes.visible = state.axes));
+toggle($("#t_box"), "box", () => boxHelper && (boxHelper.visible = state.box));
+function applyMats() { [...state.parts, ...state.partsB].forEach(m => { m.material.wireframe = state.wire; m.material.clippingPlanes = state.cut ? [plane] : []; m.material.needsUpdate = true; }); }
+const AX = { x: 0, y: 1, z: 2 };
+function setCutRange() {
+  const bb = new THREE.Box3().setFromObject(root), a = AX[$("#cut_ax").value], lo = bb.min.getComponent(a), hi = bb.max.getComponent(a), r = $("#cut");
+  r.dataset.lo = lo; r.dataset.hi = hi; r.value = 500; r.disabled = !state.parts.length; updateCut();
+}
+function updateCut() {
+  const r = $("#cut"), lo = +r.dataset.lo || 0, hi = +r.dataset.hi || 1, v = lo + (hi - lo) * r.value / 1000, a = $("#cut_ax").value;
+  const n = new THREE.Vector3(); n.setComponent(AX[a], state.flip ? 1 : -1);
+  plane.normal.copy(n); plane.constant = -n.dot(new THREE.Vector3().setComponent(AX[a], v));
+  $("#cut_val").textContent = fmt(v, 2); applyMats();
+}
+$("#cut_ax").addEventListener("change", setCutRange);
+$("#cut").addEventListener("input", updateCut);
+$("#cut_on").addEventListener("click", () => { state.cut = !state.cut; $("#cut_on").textContent = state.cut ? "Açık" : "Kapalı"; $("#cut_on").classList.toggle("on", state.cut); updateCut(); });
+$("#cut_flip").addEventListener("click", () => { state.flip = !state.flip; updateCut(); });
+
+/* ---- dosya seçme / sürükle-bırak ---- */
+$("#pick").addEventListener("click", () => $("#file").click());
+$("#file").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) openFile(f); });
+["dragenter", "dragover"].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $("#drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $("#drop").classList.remove("over"); }));
+stage.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) openFile(f); });
+/* ---- panelin içine gömülü kullanım (?embed=1): dosyalar postMessage ile gelir ---- */
+const EMBED = new URLSearchParams(location.search).has("embed");
+if (EMBED) { document.body.classList.add("embed"); $("#drop").querySelector("div").innerHTML = "<b>Yukarıdan bir dosya seçin</b>3B modeller panelden açılır.<small>STEP · STP · STL · OBJ · 3MF</small>"; }
+async function capture(px = 256) {
+  // modelin küçük resmini (PNG) alır: ızgara/eksen/ölçüm gizli, koyu mor zemin
+  const prevPR = renderer.getPixelRatio(), hide = [grid, axes, boxHelper, mGroup, comGroup, rootB].filter(Boolean), was = hide.map(o => o.visible);
+  hide.forEach(o => o.visible = false);
+  renderer.setPixelRatio(1); renderer.setSize(px, px, false); camera.aspect = 1; camera.updateProjectionMatrix();
+  renderer.setClearColor(0x1a1033, 1); controls.update(); renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL("image/png");
+  renderer.setClearColor(0x000000, 0); renderer.setPixelRatio(prevPR); hide.forEach((o, i) => o.visible = was[i]); resize();
+  return await (await fetch(url)).blob();
+}
+window.addEventListener("message", async e => {
+  if (e.source !== parent || e.origin !== location.origin) return;       // yalnızca aynı siteden gömen sayfa
+  const d = e.data || {}; if (d.type !== "open" || !(d.file instanceof Blob)) return;
+  const reply = o => parent.postMessage({ ...o, id: d.id }, location.origin), asFile = (b, n) => b instanceof File ? b : new File([b], n || "model.stl");
+  try {
+    if (!(await openFile(asFile(d.file, d.name)))) return reply({ type: "error", msg: $("#msg").textContent || "Dosya açılamadı." });
+    reply({ type: "loaded" });
+    if (d.thumb) { try { reply({ type: "thumb", png: await capture(256) }); } catch (err) { console.error(err); reply({ type: "thumbfail" }); } }
+    if (d.fileB) { if (await openFile(asFile(d.fileB, d.nameB), "B")) reply({ type: "loadedB" }); else reply({ type: "errorB", msg: $("#msg").textContent }); }
+  } catch (err) { reply({ type: "error", msg: err && err.message || "Hata" }); }
+});
+if (EMBED) parent.postMessage({ type: "ready" }, location.origin);
+
+async function fetchAsFile(url, name) {
+  const r = await fetch(url); if (!r.ok) throw new Error("Panelden dosya alınamadı (bağlantı süresi dolmuş olabilir). Panelden yeniden açın.");
+  return new File([await r.blob()], name);
+}
+(async function fromHash() {
+  const h = new URLSearchParams(location.hash.slice(1)), u = h.get("u"); if (!u) return;
+  const n = h.get("n") || "model.step", u2 = h.get("u2"), n2 = h.get("n2") || "model-b.step";
+  history.replaceState(null, "", location.pathname + location.search);      // imzalı bağlantı adres çubuğunda kalmasın
+  busy("Panelden dosya alınıyor…");
+  try { const f = await fetchAsFile(u, n); busy(""); await openFile(f); if (u2) { const f2 = await fetchAsFile(u2, n2); await openFile(f2, "B"); } }
+  catch (e) { busy(""); showMsg(e && e.message ? e.message : "Dosya alınamadı."); }
+})();
+window.__viewerTest = { triStats, mergeStats, extOf, fmtMass, massProps, combineProps, eig3, circleFrom3, sampleSurface, makeGrid, nearestDist };
+</script>
 </body>
 </html>
