@@ -1,5 +1,6 @@
 ---
 title: "Labirent Çözen Robot "
+date: 2026-12-29
 collection: portfolio
 
 ---
